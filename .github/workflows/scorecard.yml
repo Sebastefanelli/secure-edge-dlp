@@ -10,6 +10,7 @@ on:
     - cron: '21 7 * * 1' # weekly, Monday 07:21 UTC
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 permissions: read-all
 
