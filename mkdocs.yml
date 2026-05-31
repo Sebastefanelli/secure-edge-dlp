@@ -85,6 +85,12 @@ nav:
   - Authoring:
     - DLP Patterns: dlp-pattern-authoring-guide.md
     - Rule Contributions: rule-contribution-guide.md
+  - Foundations:
+    - Whitepaper & Math: whitepaper.md
+  - Engineering Reports:
+    - Test & QA: reports/qa.md
+    - Performance & Stress: reports/performance.md
+    - Security: reports/security.md
   - Releases:
     - Verifying Releases: verifying-releases.md
     - Release Process: release-process.md

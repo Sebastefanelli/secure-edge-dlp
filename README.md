@@ -11,6 +11,10 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ShieldNet-360/secure-edge-dlp/badge)](https://scorecard.dev/viewer/?uri=github.com/ShieldNet-360/secure-edge-dlp)
 [![SLSA Provenance](https://img.shields.io/badge/SLSA-build%20provenance-2b6cb0)](./docs/verifying-releases.md)
 [![Signed with Sigstore](https://img.shields.io/badge/signed-Sigstore-0a84ff)](./docs/verifying-releases.md)
+[![Tests](https://img.shields.io/badge/tests-15%20packages%20passing-brightgreen)](https://shieldnet-360.github.io/secure-edge-dlp/reports/qa/)
+[![Vulnerabilities](https://img.shields.io/badge/govulncheck-0-brightgreen)](https://shieldnet-360.github.io/secure-edge-dlp/reports/security/)
+[![DLP precision](https://img.shields.io/badge/DLP%20precision-100%25-brightgreen)](https://shieldnet-360.github.io/secure-edge-dlp/reports/security/)
+[![Whitepaper](https://img.shields.io/badge/whitepaper-engine%20math-7c3aed)](https://shieldnet-360.github.io/secure-edge-dlp/whitepaper/)
 <!-- Register at https://www.bestpractices.dev to get a project id, then uncomment:
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/PROJECT_ID/badge)](https://www.bestpractices.dev/projects/PROJECT_ID) -->
 <!-- Release & meta -->

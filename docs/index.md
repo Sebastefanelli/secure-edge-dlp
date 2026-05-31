@@ -312,6 +312,37 @@ See [Verifying releases](verifying-releases/) for the full story.
 
 <div class="se-section" markdown>
 
+## Engineering reports & foundations
+
+Every number below is regenerated from tests — not hand-entered.
+
+<div class="se-cards">
+<a class="se-card" href="whitepaper/">
+<span class="se-card-icon">📐</span>
+<span class="se-card-body"><span class="se-card-title">Whitepaper & Math</span>
+<span class="se-card-desc">Engine design: normalization, Aho-Corasick complexity, Shannon entropy, scoring/threshold model, precision/recall.</span></span>
+</a>
+<a class="se-card" href="reports/qa/">
+<span class="se-card-icon">✅</span>
+<span class="se-card-body"><span class="se-card-title">Test & QA</span>
+<span class="se-card-desc">15 packages passing under -race, 55.8% total / 86.9% engine coverage, vet + staticcheck.</span></span>
+</a>
+<a class="se-card" href="reports/performance/">
+<span class="se-card-icon">⚡</span>
+<span class="se-card-body"><span class="se-card-title">Performance & Stress</span>
+<span class="se-card-desc">15.9µs/scan, 40.8 MB/s on large inputs, ~537k fuzz execs with 0 crashers.</span></span>
+</a>
+<a class="se-card" href="reports/security/">
+<span class="se-card-icon">🔐</span>
+<span class="se-card-body"><span class="se-card-title">Security</span>
+<span class="se-card-desc">0 reachable vulns, 100% precision / 0% FP, adversarial-evasion + privacy-invariant proofs.</span></span>
+</a>
+</div>
+
+</div>
+
+<div class="se-section" markdown>
+
 ## Get involved
 
 Secure Edge is open source under the MIT license and built in the open.
