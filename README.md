@@ -218,7 +218,8 @@ working. Likewise, leaving `rule_update_url` blank returns `503` from
 ```
 secure-edge/
 ├── README.md            PROPOSAL.md  ARCHITECTURE.md  PHASES.md  CHANGELOG.md
-├── CONTRIBUTING.md      SECURITY.md  SECURITY_RULES.md  LICENSE  CLAUDE.md
+├── CONTRIBUTING.md      SECURITY.md  SECURITY_RULES.md  LICENSE
+├── ROADMAP.md           GOVERNANCE.md  SUPPORT.md
 ├── agent/                            # Go backend (single static binary)
 │   ├── cmd/agent/main.go
 │   ├── internal/
@@ -456,7 +457,9 @@ table (name, severity, prefix, hotword requirement).
 - [CHANGELOG.md](./CHANGELOG.md) — release-by-release summary
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — development setup, PR process, coding standards
 - [SECURITY.md](./SECURITY.md) — responsible-disclosure policy
-- [CLAUDE.md](./CLAUDE.md) — onboarding for Claude sessions working on this repo
+- [ROADMAP.md](./ROADMAP.md) — product & engineering direction
+- [GOVERNANCE.md](./GOVERNANCE.md) — roles, decision-making, becoming a maintainer
+- [SUPPORT.md](./SUPPORT.md) — where to get help
 - [BENCHMARKS.md](./BENCHMARKS.md) — DLP pipeline, DNS resolver, and stats counter benchmarks
 - [SECURITY_RULES.md](./SECURITY_RULES.md) — per-pattern reference table
 - [docs/admin-guide.md](./docs/admin-guide.md) — installation, configuration, profiles, overrides
