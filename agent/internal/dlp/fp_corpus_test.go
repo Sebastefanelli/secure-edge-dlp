@@ -108,6 +108,13 @@ func TestFPCorpus(t *testing.T) {
 	if rec < minRecall {
 		t.Errorf("recall %.1f%% below launch-day floor of %.0f%%", rec*100, minRecall*100)
 	}
+	// Hard precision-first invariant for the contribution flywheel: every
+	// value in the *_must_not_trigger corpus is a curated known-safe sample,
+	// so a contributed pattern may NOT block any of them. Zero tolerance —
+	// this is the gate that lets the community add patterns safely.
+	if totals.FP > 0 {
+		t.Errorf("false positives on the must-not-trigger corpus: %d (the precision-first invariant requires 0; see the FP rows logged above)", totals.FP)
+	}
 }
 
 func loadCorpusPatterns(t *testing.T) []*Pattern {

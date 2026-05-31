@@ -326,3 +326,26 @@ PY
 ```
 
 Bump `manifest_version` if the changes are user-visible.
+
+## Contributing a pattern (the corpus gate)
+
+Pattern contributions are welcome and **gated automatically** to protect the
+precision-first invariant. When you open a PR that touches
+`rules/dlp_patterns.json`, `rules/dlp_exclusions.json`, or the engine, the
+**DLP corpus gate** runs:
+
+1. Add your pattern to `rules/dlp_patterns.json`.
+2. Add a real positive sample to
+   `agent/internal/dlp/testdata/fp_corpus/clear_secrets_must_trigger.txt`
+   (or `obfuscated_must_trigger.txt`).
+3. Add any legitimate-but-safe-looking forms — values your pattern must **not**
+   block — to a `*_must_not_trigger.txt` file.
+4. Run it locally:
+   ```bash
+   cd agent && go test ./internal/dlp/ -run 'TestFPCorpus|TestDLPAccuracyCorpus' -v
+   ```
+
+The gate **fails the PR on any false positive** (a block on a known-safe value)
+and on precision/recall dropping below the floors. This is what lets the project
+accept community patterns safely: recall goes up for everyone, and the 0%
+false-positive promise is mechanically enforced.
