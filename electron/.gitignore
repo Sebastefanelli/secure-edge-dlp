@@ -1,0 +1,6 @@
+
+# Agent binary + helper + rules copied in at package time (not source)
+resources/bin/secure-edge-agent
+resources/bin/secure-edge-agent.exe
+resources/bin/secure-edge-proxy-helper
+resources/rules/

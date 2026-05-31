@@ -1,0 +1,260 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="se-hero" markdown>
+
+# Stop AI data leakage at the source
+
+Open-source, privacy-first AI Data Loss Prevention for desktop. Block unauthorized AI tools at DNS. Inspect content sent to approved ones. Persist **nothing** about user access.
+
+<div class="se-hero-shields">
+  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT">
+  <img src="https://img.shields.io/github/actions/workflow/status/ShieldNet-360/secure-edge-dlp/ci.yml?branch=main&label=CI" alt="CI">
+  <img src="https://img.shields.io/badge/platforms-win%20%7C%20mac%20%7C%20linux-green" alt="Platforms">
+  <img src="https://img.shields.io/badge/browsers-chrome%20%7C%20firefox%20%7C%20safari-blue" alt="Browsers">
+  <img src="https://img.shields.io/badge/DLP%20patterns-812-cyan" alt="DLP patterns">
+  <img src="https://img.shields.io/badge/categories-22-blueviolet" alt="Categories">
+  <img src="https://img.shields.io/badge/privacy%20invariant-tested-brightgreen" alt="Privacy invariant tested">
+  <img src="https://img.shields.io/badge/OWASP_Agentic-ASI--02_%2B_ASI--06_endpoint-orange" alt="OWASP scoped">
+  <img src="https://github.com/ShieldNet-360/secure-edge-dlp/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
+  <img src="https://api.scorecard.dev/projects/github.com/ShieldNet-360/secure-edge-dlp/badge" alt="OpenSSF Scorecard">
+  <img src="https://img.shields.io/badge/signed-Sigstore-0a84ff" alt="Signed with Sigstore">
+</div>
+
+```
+git clone https://github.com/ShieldNet-360/secure-edge-dlp.git && cd secure-edge-main && make dist
+```
+
+<div class="se-hero-badges">
+  <a href="quickstart/">🚀 Quick Start</a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp">💻 GitHub</a>
+  <a href="admin-guide/">⚙️ Admin Guide</a>
+  <a href="user-guide/">👤 User Guide</a>
+  <a href="dlp-pattern-authoring-guide/">🔧 Authoring</a>
+</div>
+
+<div class="se-stats">
+  <div class="se-stat"><span class="se-stat-value">812</span><span class="se-stat-label">DLP Patterns</span></div>
+  <div class="se-stat"><span class="se-stat-value">22</span><span class="se-stat-label">Categories</span></div>
+  <div class="se-stat"><span class="se-stat-value">3</span><span class="se-stat-label">Operating Systems</span></div>
+  <div class="se-stat"><span class="se-stat-value">3</span><span class="se-stat-label">Browsers</span></div>
+  <div class="se-stat"><span class="se-stat-value">&lt;1ms</span><span class="se-stat-label">DLP Scan Budget</span></div>
+</div>
+
+</div>
+
+<div class="se-section" markdown>
+
+## The problem
+
+Your users paste customer data, source code, API keys, and internal docs into ChatGPT, Claude, Copilot, and a dozen other AI tools every day. SaaS DLP sees an encrypted blob heading for a cloud provider — too late. Network DLP can't decrypt browser-pinned TLS. You need answers to three questions:
+
+**1. What is actually leaving the endpoint?** A keystroke-by-keystroke browser hook is intrusive and laggy. A network tap can't see inside HTTPS. Secure Edge intercepts at the **paste / form / fetch / drag / clipboard** boundary in the browser and through a selective MITM proxy for non-browser apps.
+
+**2. Will it leave a trail of who said what?** Traditional DLP logs every prompt — that's its own privacy problem, and it makes employees route around the tool. Secure Edge persists **only aggregate counters**, never per-event content, domains, URLs, or user identifiers. Verified by a column-sweep test in CI.
+
+**3. Can it be stopped *before* the network call?** DNS-layer blocking refuses queries for unauthorized AI hosts (`NXDOMAIN`); the browser companion + on-device pipeline scan content for approved hosts; blocks happen client-side before bytes leave.
+
+</div>
+
+<div class="se-section" markdown>
+
+## Block leakage in three commands
+
+Install once. Configure the tier list. Run.
+
+```bash
+git clone https://github.com/ShieldNet-360/secure-edge-dlp.git
+cd secure-edge-main && make dist
+./agent/secure-edge-agent --config config.yaml
+```
+
+The agent exposes a loopback API at `127.0.0.1:8080`. The browser extension and tray app pick it up automatically.
+
+```yaml
+# config.yaml — minimal
+upstream_dns: "8.8.8.8:53"
+dns_listen:   "127.0.0.1:15353"
+api_listen:   "127.0.0.1:8080"
+rule_paths:
+  - rules/ai_chat_blocked.txt    # Tier 3 — DNS block
+  - rules/ai_chat_dlp.txt        # Tier 2 — inspect with DLP
+  - rules/ai_allowed.txt         # Tier 1 — pass through
+dlp_patterns:   rules/dlp_patterns.json
+dlp_exclusions: rules/dlp_exclusions.json
+```
+
+```bash
+# Test the DLP pipeline
+$ curl -s -X POST http://127.0.0.1:8080/api/dlp/scan \
+    -H 'Content-Type: application/json' \
+    -d '{"content":"AKIAIOSFODNN7EXAMPLE is my real key"}'
+{"blocked":true,"pattern_name":"aws_access_key_id","score":0.95}
+
+$ curl -s -X POST http://127.0.0.1:8080/api/dlp/scan \
+    -H 'Content-Type: application/json' \
+    -d '{"content":"hello, what is the weather"}'
+{"blocked":false,"pattern_name":"","score":0.0}
+```
+
+No per-event log written. Counters tick: `dlp_scans_total++` and `dlp_blocks_total++`.
+
+</div>
+
+<div class="se-section" markdown>
+
+## How it works
+
+``` mermaid
+flowchart LR
+    U["👤 User"] -->|paste / form / fetch| EXT["Browser<br>Companion"]
+    U -->|HTTP via system proxy| PRX["MITM Proxy<br>(Tier-2 only)"]
+    EXT -->|/api/dlp/scan| AGENT
+    PRX -->|in-process| AGENT
+    APP["🖥 Other apps"] -->|DNS query| DNS["DNS Resolver<br>:53"]
+    DNS --> AGENT
+    subgraph AGENT [" Secure Edge Agent "]
+        direction LR
+        POL["Policy Engine<br>Tier 1-4"]
+        DLP["DLP Pipeline<br>5 stages"]
+        STATS["Aggregate<br>Counters"]
+        POL --> DLP --> STATS
+    end
+    AGENT -->|Allow| OUT["☁️ Cloud AI"]
+    AGENT -->|Block| X["⛔ NXDOMAIN<br>or 403"]
+```
+
+Every layer is optional. DNS alone gives you allow-listed AI. Add the extension for content inspection on approved hosts. Add the MITM proxy if you need non-browser coverage. Add a signed enterprise profile to lock policy across a fleet.
+
+</div>
+
+<div class="se-section" markdown>
+
+## Components
+
+<div class="se-cards">
+<a class="se-card" data-pkg="dlp" href="dlp-pattern-authoring-guide/">
+<span class="se-card-icon">🛡️</span>
+<span class="se-card-body"><span class="se-card-title">DLP Pipeline</span>
+<span class="se-card-desc">5 stages: classifier · Aho-Corasick · regex · scoring · threshold. 812 patterns, &lt;1ms.</span></span>
+</a>
+<a class="se-card" data-pkg="dns" href="admin-guide/">
+<span class="se-card-icon">🌐</span>
+<span class="se-card-body"><span class="se-card-title">DNS Resolver</span>
+<span class="se-card-desc">O(1) rule lookup. NXDOMAIN on Tier 3/4. Forward + counter for Tier 1/2.</span></span>
+</a>
+<a class="se-card" data-pkg="api" href="https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/ARCHITECTURE.md">
+<span class="se-card-icon">⚡</span>
+<span class="se-card-body"><span class="se-card-title">HTTP API</span>
+<span class="se-card-desc">Loopback-only, Origin allowlist, optional Bearer token. /api/{status,dlp,policies,proxy,profile}.</span></span>
+</a>
+<a class="se-card" data-pkg="proxy" href="admin-guide/">
+<span class="se-card-icon">🔐</span>
+<span class="se-card-body"><span class="se-card-title">MITM Proxy</span>
+<span class="se-card-desc">Per-device ECDSA CA. Decrypts only Tier-2 hosts; tunnels everything else opaquely.</span></span>
+</a>
+<a class="se-card" data-pkg="policy" href="admin-guide/">
+<span class="se-card-icon">📜</span>
+<span class="se-card-body"><span class="se-card-title">Policy Engine</span>
+<span class="se-card-desc">4 tiers per category. Profile-locked under managed mode (403 on policy edits).</span></span>
+</a>
+<a class="se-card" data-pkg="rules" href="rule-contribution-guide/">
+<span class="se-card-icon">📚</span>
+<span class="se-card-body"><span class="se-card-title">Rule Engine</span>
+<span class="se-card-desc">Ed25519-verified manifest updates. Atomic temp-file rename. Hot-reload.</span></span>
+</a>
+<a class="se-card" data-pkg="tamper" href="https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/ARCHITECTURE.md">
+<span class="se-card-icon">🛰️</span>
+<span class="se-card-body"><span class="se-card-title">Tamper Detector</span>
+<span class="se-card-desc">DNS / proxy probes per OS. Bumps counter on transitions only; no event log.</span></span>
+</a>
+<a class="se-card" data-pkg="extension" href="user-guide/">
+<span class="se-card-icon">🧩</span>
+<span class="se-card-body"><span class="se-card-title">Browser Companion</span>
+<span class="se-card-desc">Manifest V3 for Chrome / Firefox / Safari. Catches paste, form, fetch, drag, clipboard.</span></span>
+</a>
+</div>
+</div>
+
+<div class="se-section" markdown>
+
+## Platforms
+
+| OS / Browser | Package | Install |
+|---|---|---|
+| 🍏 **macOS** | `.pkg` (notarized at v1.0) | `bash scripts/macos/build-pkg.sh` |
+| 🐧 **Linux** | `.deb` + `.rpm` | `bash scripts/linux/build-packages.sh` |
+| 🪟 **Windows** | `.msi` (Authenticode at v1.0) | `pwsh scripts/windows/build-msi.ps1` |
+| 🌐 **Chrome / Edge** | MV3 extension | Load `extension/dist` unpacked, or Web Store at v1.0 |
+| 🦊 **Firefox** | MV3 extension | Load `extension/dist` temporary, or AMO at v1.0 |
+| 🧭 **Safari** | MV3 extension | Bundled via Xcode wrapper (planned v1.1) |
+
+</div>
+
+<div class="se-section" markdown>
+
+## Configuration presets
+
+Three enforcement modes ship in the repo root. Pick one, edit, deploy.
+
+| Preset | Default action | Override policy | Tamper response | Audience |
+|---|---|---|---|---|
+| `config.personal.example.yaml` | Allow + DLP | Editable in tray UI | Counter only | Individuals |
+| `config.team.example.yaml`     | Block + DLP | Editable, ephemeral | Counter + tray balloon | Small teams |
+| `config.managed.example.yaml`  | Block + DLP | **Locked by Ed25519 profile** | Counter + heartbeat (opt-in) | Enterprise / MDM |
+
+</div>
+
+<div class="se-section" markdown>
+
+## Privacy invariant
+
+Three things persist on disk. Nothing else.
+
+```
+✓ Policy configuration       ← what categories are allowed / blocked
+✓ Aggregate counters         ← integers: dns_queries_total, dlp_blocks_total, …
+✓ Rule files                 ← domain lists + DLP patterns
+✗ Domain names               ← NEVER
+✗ URLs                       ← NEVER
+✗ IP addresses               ← NEVER
+✗ User identifiers           ← NEVER
+✗ Per-event timestamps       ← NEVER
+✗ Scanned content            ← NEVER (in-memory only, GC'd post-scan)
+```
+
+Enforced by `agent/internal/store/privacy_test.go` — a CI test that sweeps every text column of the SQLite database and asserts these values cannot reach disk.
+
+</div>
+
+<div class="se-section" markdown>
+
+## Scope vs adjacent tooling
+
+| Question | Secure Edge | Microsoft [AGT](https://github.com/microsoft/agent-governance-toolkit) | Network DLP |
+|---|---|---|---|
+| Subject | Human user | Autonomous agent | Traffic |
+| Enforcement layer | DNS + browser ext + MITM | Function-call wrapper | Network gateway |
+| Sees inside browser-pinned TLS | ✅ via MITM | n/a | ❌ |
+| Privacy of users | **No per-event log** | Tamper-evident audit | Full session log |
+| Best for | Endpoint, BYOD | Agent fleets | Egress monitoring |
+
+Most teams will run **both** Secure Edge (human → cloud AI) and AGT (agent → tools). See [the comparison doc](https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/ARCHITECTURE.md) for the full breakdown.
+
+</div>
+
+<div class="se-section" markdown>
+
+## Standards alignment
+
+| Standard | Coverage |
+|---|---|
+| [OWASP Agentic AI Top 10](https://owasp.org/www-project-agentic-ai-top-10/) | **Endpoint slice** — ASI-02 (Tool Misuse, outbound) and ASI-06 (Context Poisoning, paste-time). Full agent-runtime coverage is out of scope; pair with [AGT](https://github.com/microsoft/agent-governance-toolkit). |
+| GDPR (privacy-by-design) | No per-event PII persisted; column-sweep CI test enforces invariant. |
+| MIT License | Free to fork, embed, and ship in commercial products. |
+| SBOM | Generated per release (planned v1.0). |
+
+</div>
