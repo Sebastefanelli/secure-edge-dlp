@@ -85,4 +85,7 @@ nav:
   - Authoring:
     - DLP Patterns: dlp-pattern-authoring-guide.md
     - Rule Contributions: rule-contribution-guide.md
+  - Releases:
+    - Verifying Releases: verifying-releases.md
+    - Release Process: release-process.md
   - Accessibility: accessibility.md

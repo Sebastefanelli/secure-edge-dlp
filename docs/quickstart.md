@@ -12,7 +12,7 @@ Get Secure Edge running locally in under five minutes.
 
 ```bash
 git clone https://github.com/ShieldNet-360/secure-edge-dlp.git
-cd secure-edge-main/agent
+cd secure-edge-dlp/agent
 make build
 ./secure-edge-agent --config ../config.yaml
 ```

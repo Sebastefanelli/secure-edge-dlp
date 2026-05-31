@@ -11,21 +11,25 @@ hide:
 Open-source, privacy-first AI Data Loss Prevention for desktop. Block unauthorized AI tools at DNS. Inspect content sent to approved ones. Persist **nothing** about user access.
 
 <div class="se-hero-shields">
-  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT">
-  <img src="https://img.shields.io/github/actions/workflow/status/ShieldNet-360/secure-edge-dlp/ci.yml?branch=main&label=CI" alt="CI">
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/releases/latest"><img src="https://img.shields.io/github/v/release/ShieldNet-360/secure-edge-dlp?label=release&color=0a84ff" alt="Latest release"></a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ShieldNet-360/secure-edge-dlp/ci.yml?branch=main&label=CI" alt="CI"></a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/actions/workflows/codeql.yml"><img src="https://github.com/ShieldNet-360/secure-edge-dlp/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/ShieldNet-360/secure-edge-dlp"><img src="https://api.scorecard.dev/projects/github.com/ShieldNet-360/secure-edge-dlp/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/attestations"><img src="https://img.shields.io/badge/provenance-SLSA%20build-blue" alt="SLSA build provenance"></a>
+  <img src="https://img.shields.io/badge/signed-Sigstore-0a84ff" alt="Signed with Sigstore">
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT"></a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/stargazers"><img src="https://img.shields.io/github/stars/ShieldNet-360/secure-edge-dlp?style=flat&color=gold" alt="Stars"></a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/releases"><img src="https://img.shields.io/github/downloads/ShieldNet-360/secure-edge-dlp/total?label=downloads&color=brightgreen" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/platforms-win%20%7C%20mac%20%7C%20linux-green" alt="Platforms">
   <img src="https://img.shields.io/badge/browsers-chrome%20%7C%20firefox%20%7C%20safari-blue" alt="Browsers">
-  <img src="https://img.shields.io/badge/DLP%20patterns-812-cyan" alt="DLP patterns">
-  <img src="https://img.shields.io/badge/categories-22-blueviolet" alt="Categories">
+  <img src="https://img.shields.io/badge/DLP%20patterns-163-cyan" alt="DLP patterns">
+  <img src="https://img.shields.io/badge/categories-13-blueviolet" alt="Categories">
   <img src="https://img.shields.io/badge/privacy%20invariant-tested-brightgreen" alt="Privacy invariant tested">
   <img src="https://img.shields.io/badge/OWASP_Agentic-ASI--02_%2B_ASI--06_endpoint-orange" alt="OWASP scoped">
-  <img src="https://github.com/ShieldNet-360/secure-edge-dlp/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
-  <img src="https://api.scorecard.dev/projects/github.com/ShieldNet-360/secure-edge-dlp/badge" alt="OpenSSF Scorecard">
-  <img src="https://img.shields.io/badge/signed-Sigstore-0a84ff" alt="Signed with Sigstore">
 </div>
 
 ```
-git clone https://github.com/ShieldNet-360/secure-edge-dlp.git && cd secure-edge-main && make dist
+git clone https://github.com/ShieldNet-360/secure-edge-dlp.git && cd secure-edge-dlp && make dist
 ```
 
 <div class="se-hero-badges">
@@ -37,11 +41,40 @@ git clone https://github.com/ShieldNet-360/secure-edge-dlp.git && cd secure-edge
 </div>
 
 <div class="se-stats">
-  <div class="se-stat"><span class="se-stat-value">812</span><span class="se-stat-label">DLP Patterns</span></div>
-  <div class="se-stat"><span class="se-stat-value">22</span><span class="se-stat-label">Categories</span></div>
+  <div class="se-stat"><span class="se-stat-value">163</span><span class="se-stat-label">DLP Patterns</span></div>
+  <div class="se-stat"><span class="se-stat-value">13</span><span class="se-stat-label">Categories</span></div>
   <div class="se-stat"><span class="se-stat-value">3</span><span class="se-stat-label">Operating Systems</span></div>
   <div class="se-stat"><span class="se-stat-value">3</span><span class="se-stat-label">Browsers</span></div>
   <div class="se-stat"><span class="se-stat-value">&lt;1ms</span><span class="se-stat-label">DLP Scan Budget</span></div>
+</div>
+
+</div>
+
+<div class="se-section" markdown>
+
+## Why Secure Edge
+
+<div class="se-cards">
+<div class="se-card">
+<span class="se-card-icon">🔒</span>
+<span class="se-card-body"><span class="se-card-title">Privacy by design</span>
+<span class="se-card-desc">Zero per-event logs. Only aggregate integer counters ever touch disk — enforced by a CI column-sweep test, not a promise.</span></span>
+</div>
+<div class="se-card">
+<span class="se-card-icon">⚡</span>
+<span class="se-card-body"><span class="se-card-title">On-device & fast</span>
+<span class="se-card-desc">A single static Go binary. 163 patterns scanned in &lt;1ms, no cloud round-trip, no account, no telemetry.</span></span>
+</div>
+<div class="se-card">
+<span class="se-card-icon">🧩</span>
+<span class="se-card-body"><span class="se-card-title">Layered & optional</span>
+<span class="se-card-desc">DNS blocking, browser companion, and selective MITM stack independently. Run one layer or all four.</span></span>
+</div>
+<div class="se-card">
+<span class="se-card-icon">📖</span>
+<span class="se-card-body"><span class="se-card-title">Open & verifiable</span>
+<span class="se-card-desc">MIT-licensed. Sigstore-signed releases with SLSA build provenance — verify every artifact with one command.</span></span>
+</div>
 </div>
 
 </div>
@@ -68,7 +101,7 @@ Install once. Configure the tier list. Run.
 
 ```bash
 git clone https://github.com/ShieldNet-360/secure-edge-dlp.git
-cd secure-edge-main && make dist
+cd secure-edge-dlp && make dist
 ./agent/secure-edge-agent --config config.yaml
 ```
 
@@ -139,7 +172,7 @@ Every layer is optional. DNS alone gives you allow-listed AI. Add the extension 
 <a class="se-card" data-pkg="dlp" href="dlp-pattern-authoring-guide/">
 <span class="se-card-icon">🛡️</span>
 <span class="se-card-body"><span class="se-card-title">DLP Pipeline</span>
-<span class="se-card-desc">5 stages: classifier · Aho-Corasick · regex · scoring · threshold. 812 patterns, &lt;1ms.</span></span>
+<span class="se-card-desc">5 stages: classifier · Aho-Corasick · regex · scoring · threshold. 163 patterns, &lt;1ms.</span></span>
 </a>
 <a class="se-card" data-pkg="dns" href="admin-guide/">
 <span class="se-card-icon">🌐</span>
@@ -256,5 +289,43 @@ Most teams will run **both** Secure Edge (human → cloud AI) and AGT (agent →
 | GDPR (privacy-by-design) | No per-event PII persisted; column-sweep CI test enforces invariant. |
 | MIT License | Free to fork, embed, and ship in commercial products. |
 | SBOM | Generated per release (planned v1.0). |
+
+</div>
+
+<div class="se-section" markdown>
+
+## Verify a release
+
+Every release artifact ships with a Sigstore-backed SLSA build provenance attestation and a `SHA256SUMS` file — no long-lived signing key to trust.
+
+```bash
+# provenance: confirms the binary was built by this repo's Release workflow
+gh attestation verify secure-edge-agent-darwin-arm64 --repo ShieldNet-360/secure-edge-dlp
+
+# integrity
+sha256sum --check SHA256SUMS
+```
+
+See [Verifying releases](verifying-releases/) for the full story.
+
+</div>
+
+<div class="se-section" markdown>
+
+## Get involved
+
+Secure Edge is open source under the MIT license and built in the open.
+
+<div class="se-hero-badges">
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp">⭐ Star on GitHub</a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/releases/latest">⬇️ Download v1.0.0</a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/CONTRIBUTING.md">🤝 Contribute</a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/issues">🐛 Report an issue</a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/security/policy">🔐 Security policy</a>
+</div>
+
+- **Add a DLP pattern** — see the [pattern authoring guide](dlp-pattern-authoring-guide/).
+- **Harden a platform** — packaging scripts live under `scripts/{macos,linux,windows}`.
+- **Found a vulnerability?** — please follow the [security policy](https://github.com/ShieldNet-360/secure-edge-dlp/security/policy) for coordinated disclosure.
 
 </div>
