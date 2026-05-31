@@ -273,8 +273,8 @@ jobs:
       - name: Generate checksums
         working-directory: release
         run: |
-          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\n' \
-            | sort | xargs sha256sum > SHA256SUMS
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%P\0' \
+            | sort -z | xargs -0 sha256sum > SHA256SUMS
           cat SHA256SUMS
 
       # Sigstore-backed SLSA build provenance for every release artifact.
