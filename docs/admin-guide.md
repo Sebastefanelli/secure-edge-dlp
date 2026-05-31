@@ -7,16 +7,20 @@ organization. End-user documentation lives in [user-guide.md](./user-guide.md).
 
 Secure Edge ships as a single Go binary plus an Electron tray app. The Phase 4
 release artifacts are produced by the `release.yml` GitHub Actions workflow and
-attached to GitHub Releases. See [README.md](../README.md) for the per-platform
-download/install commands.
+attached to GitHub Releases. See the **[Installation](installation.md)** page for
+the full set of options (release download, Homebrew cask, winget, build from
+source) and how to verify what you install.
 
-| Platform | Install command |
+| Platform | Install |
 | --- | --- |
-| macOS (Apple Silicon) | `brew install --cask shieldnet-secure-edge` (planned) |
-| macOS (Intel) | Download `secure-edge-darwin-amd64.tar.gz` and run `install.sh` |
-| Linux (amd64) | `curl -fsSL https://shieldnet.io/install.sh | sh` |
-| Linux (arm64) | Download `secure-edge-linux-arm64.tar.gz` and run `install.sh` |
-| Windows | Run `secure-edge-setup.exe` (signed with the Authenticode cert; see Phase 6) |
+| macOS (Apple Silicon) | `Secure.Edge-<version>-arm64.dmg`, or `brew install --cask ./packaging/homebrew/secure-edge.rb` |
+| Windows | `Secure.Edge.Setup.<version>.exe`, or `winget install --manifest .\packaging\winget\` |
+| Linux (desktop) | `Secure.Edge-<version>.AppImage` |
+| Linux (Debian/Ubuntu) | `secure-edge_<version>_amd64.deb` |
+| Any OS (agent only) | `secure-edge-agent-<os>-<arch>` |
+
+> Builds are **not yet code-signed/notarized** — Gatekeeper/SmartScreen will warn
+> (`xattr -cr` on macOS). Always [verify](verifying-releases.md) the download.
 
 All builds embed a build-time SHA-256 of `rules/manifest.json` so tamper
 detection works even before the first rule update.

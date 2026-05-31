@@ -35,11 +35,12 @@ git clone https://github.com/ShieldNet-360/secure-edge-dlp.git && cd secure-edge
 ```
 
 <div class="se-hero-badges">
+  <a href="installation/">📦 Install</a>
   <a href="quickstart/">🚀 Quick Start</a>
+  <a href="https://github.com/ShieldNet-360/secure-edge-dlp/releases/latest">⬇️ Download v1.0.0</a>
   <a href="https://github.com/ShieldNet-360/secure-edge-dlp">💻 GitHub</a>
   <a href="admin-guide/">⚙️ Admin Guide</a>
   <a href="user-guide/">👤 User Guide</a>
-  <a href="dlp-pattern-authoring-guide/">🔧 Authoring</a>
 </div>
 
 <div class="se-stats">
@@ -106,6 +107,10 @@ git clone https://github.com/ShieldNet-360/secure-edge-dlp.git
 cd secure-edge-dlp && make dist
 ./agent/secure-edge-agent --config config.yaml
 ```
+
+Prefer a packaged build? Grab a [v1.0.0 release](https://github.com/ShieldNet-360/secure-edge-dlp/releases/latest)
+for your OS, or use a package manager — see **[Installation](installation/)** for
+Homebrew / winget and how to verify what you install.
 
 The agent exposes a loopback API at `127.0.0.1:8080`. The browser extension and tray app pick it up automatically.
 

@@ -79,6 +79,7 @@ extra_css:
 nav:
   - Home: index.md
   - Get Started:
+    - Installation: installation.md
     - Quick Start: quickstart.md
     - Install Guide: admin-guide.md
   - User Guide: user-guide.md
@@ -95,4 +96,9 @@ nav:
   - Releases:
     - Verifying Releases: verifying-releases.md
     - Release Process: release-process.md
+  - Project:
+    - Roadmap: ROADMAP.md
+    - Governance: https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/GOVERNANCE.md
+    - Support: https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/SUPPORT.md
+    - Contributing: https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/CONTRIBUTING.md
   - Accessibility: accessibility.md

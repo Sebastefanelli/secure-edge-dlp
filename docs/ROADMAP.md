@@ -1,6 +1,10 @@
 # Roadmap
 
-Public roadmap for Secure Edge. Updated 2026-05-26.
+Public roadmap for Secure Edge. Updated 2026-05-31.
+
+> Looking for the forward-looking direction? See the
+> [project roadmap](https://github.com/ShieldNet-360/secure-edge-dlp/blob/main/ROADMAP.md).
+> This page is the detailed shipped-phase log.
 
 The engine evolves through **phases** (shipping milestones) and
 **configs** (engine variants — see [ENGINE-CONFIGS.md](./ENGINE-CONFIGS.md)
@@ -76,6 +80,25 @@ Three components shipped on the `config-f` branch and merged into
 Design doc: [CONFIG-F.md](./CONFIG-F.md). All three preserve the
 privacy invariant: F/F2 send only truncated hashes for content-derived
 fields; H persists only salted hashes locally.
+
+### v1.0.0 — Public OSS launch (2026-05-31)
+
+First public open-source release at
+[github.com/ShieldNet-360/secure-edge-dlp](https://github.com/ShieldNet-360/secure-edge-dlp)
+under the MIT license. Beyond the engine, this milestone is about **trust you can
+verify**:
+
+| Area | Shipped |
+|---|---|
+| **Release** | `v1.0.0` — agent (5 platforms), Electron installers, browser extensions, `SHA256SUMS`, CycloneDX **SBOM**. |
+| **Verifiability** | **Reproducible agent builds** (CI-enforced, 5/5 bit-identical) + SLSA provenance + Sigstore. See [Reproducible builds](reproducible-builds.md). |
+| **Evidence** | [Whitepaper & math](whitepaper.md), [QA](reports/qa.md), [Performance](reports/performance.md), and [Security](reports/security.md) reports — all regenerated from tests. |
+| **Supply chain** | CodeQL, OpenSSF Scorecard, [OpenSSF Best Practices](https://www.bestpractices.dev/projects/13054), Dependabot, SHA-pinned actions. |
+| **Distribution** | Homebrew cask + winget manifests (auto-synced per release). See [Installation](installation.md). |
+| **Community** | Governance, Support, Discussions, seeded issues, and a **pattern-contribution flywheel** with an automated 0-false-positive gate. |
+
+Headline quality: 15/15 packages pass under `-race`, **100% precision / 0% false
+positives**, 0 reachable vulnerabilities.
 
 ## In progress
 
