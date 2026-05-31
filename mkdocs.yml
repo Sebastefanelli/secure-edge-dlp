@@ -87,6 +87,7 @@ nav:
     - Rule Contributions: rule-contribution-guide.md
   - Foundations:
     - Whitepaper & Math: whitepaper.md
+    - Reproducible Builds: reproducible-builds.md
   - Engineering Reports:
     - Test & QA: reports/qa.md
     - Performance & Stress: reports/performance.md
