@@ -10,7 +10,7 @@
 name: "secure-edge-agent"
 arch: "amd64"
 platform: "linux"
-version: "0.1.0"
+version: "${SECURE_EDGE_VERSION}"
 section: "net"
 priority: "optional"
 maintainer: "Secure Edge Maintainers <maintainers@example.invalid>"

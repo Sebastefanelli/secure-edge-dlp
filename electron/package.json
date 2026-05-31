@@ -1,6 +1,6 @@
 {
   "name": "secure-edge-tray",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Secure Edge tray app — minimal Electron shell that talks to the Go agent over localhost HTTP.",
   "homepage": "https://github.com/ShieldNet-360/secure-edge-dlp",
