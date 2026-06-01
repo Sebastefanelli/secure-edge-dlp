@@ -29,6 +29,8 @@ const STRIPE_KEY = "sk_test_xxxxxxxxxxxxxxxxxxxxxxxx"
 password = "your-secret-here"
 api_key = "INSERT_YOUR_KEY"
 api_key = "REPLACE_WITH_YOUR_KEY"
+LINEAR_API_KEY=lin_api_REPLACE_WITH_YOUR_LINEAR_API_KEY
+Authorization: Bearer lin_oauth_REPLACE_WITH_YOUR_LINEAR_OAUTH_TOKEN
 
 # Mask characters
 xxxxxxxxxxxxxxxxxxxx

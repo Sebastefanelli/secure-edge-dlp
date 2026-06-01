@@ -644,6 +644,16 @@ content: "# ~/.netrc for pod trunk\n" +
 "  _pods_session=K9p2qRmZnL5cVxBT4YjHfWoEiUaJdGxRYTU0pq%3D",
 allowedPatterns: []string{"CocoaPods Trunk Session Cookie"},
 },
+{
+label: "Linear personal API key",
+content: "LINEAR_API_KEY=lin_" + "api_" + "Q9mKpL8vR2xT6nY4bC7hJ3sD5fG1wE0uIaZpR5sT",
+allowedPatterns: []string{"Linear Personal API Key"},
+},
+{
+label: "Linear OAuth access token",
+content: "Authorization: Bearer lin_" + "oauth_" + "A1bC2dE3fG4hI5jK6lM7nO8pQ9rS0tU1vW2xY3zB4cD5eF6gH7iJ8kL9mN0p",
+allowedPatterns: []string{"Linear OAuth Token"},
+},
 }
 
 for _, tc := range cases {

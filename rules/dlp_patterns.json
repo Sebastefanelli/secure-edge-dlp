@@ -2973,6 +2973,44 @@
       "require_hotword": false,
       "entropy_min": 3.5,
       "category": "package_manager"
+    },
+    {
+      "name": "Linear Personal API Key",
+      "regex": "lin_api_[A-Za-z0-9]{40,128}",
+      "prefix": "lin_api_",
+      "severity": "critical",
+      "score_weight": 1,
+      "hotwords": [
+        "linear",
+        "graphql",
+        "api",
+        "authorization",
+        "token"
+      ],
+      "hotword_window": 200,
+      "hotword_boost": 2,
+      "require_hotword": false,
+      "entropy_min": 3.5,
+      "category": "productivity"
+    },
+    {
+      "name": "Linear OAuth Token",
+      "regex": "lin_oauth_[A-Za-z0-9]{40,128}",
+      "prefix": "lin_oauth_",
+      "severity": "critical",
+      "score_weight": 1,
+      "hotwords": [
+        "linear",
+        "oauth",
+        "graphql",
+        "authorization",
+        "token"
+      ],
+      "hotword_window": 200,
+      "hotword_boost": 2,
+      "require_hotword": false,
+      "entropy_min": 3.5,
+      "category": "productivity"
     }
   ]
 }
